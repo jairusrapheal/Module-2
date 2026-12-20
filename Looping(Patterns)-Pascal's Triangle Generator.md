@@ -1,39 +1,52 @@
-## Loops in Python: Palindrome Number Checker
+# 🔺 Looping(Patterns)-Pascal's Triangle Generator in Python
+
+This project demonstrates a simple Python program to generate **Pascal’s Triangle**, where the number of rows is provided by the user.
+
+---
 
 ## 🎯 Aim
-To write a Python program that checks whether a given number is a **palindrome** using loops.
+
+To write a Python program that generates **Pascal's Triangle** using numbers. The number of rows is accepted from the user.
+
+---
 
 ## 🧠 Algorithm
-1. Get input from the user and assign it to a variable `num`.
-2. Assign the value of `num` to a temporary variable `temp`.
-3. Initialize a variable `rev` to 0 (used to store the reversed number).
-4. Use a `while` loop to reverse the digits:
-   - While `temp > 0`:
-     - `rev = (10 * rev) + temp % 10`
-     - `temp = temp // 10`
-5. After the loop, compare `rev` with `num`:
-   - If equal, print that the number is a palindrome.
-   - Else, print that it is not a palindrome.
 
-## 🧾 Program
+1. Start the program.
+2. Input the number of rows from the user.
+3. Loop from 0 to the number of rows.
+4. For each row:
+   - Print appropriate spaces to shape the triangle.
+   - Compute values using the formula:  
+     \[
+     C(n, k) = \frac{n!}{k!(n-k)!}
+     \]
+5. Print all rows of Pascal’s Triangle.
+6. End the program.
+
+---
+
+## 🧪 Program
 ```python
-num = int(input("Enter a number: "))
+import math
 
-temp = num
+rows = int(input("Enter the number of rows: "))
 
-rev = 0
+for n in range(rows):
+    # Print leading spaces to center each row
+    print(" " * (rows - n - 1), end="")
 
-while temp > 0:
-    rev = (10 * rev) + temp % 10
-    temp = temp // 10
+    # Compute and print each value C(n, k) in row n
+    for k in range(n + 1):
+        val = math.factorial(n) // (math.factorial(k) * math.factorial(n - k))
+        print(val, end=" ")
 
-if rev == num:
-    print("The number is a palindrome.")
-else:
-    print("The number is not a palindrome.")
+    # Move to the next line after completing a row
+    print()
 ```
-## Output
-<img width="281" height="77" alt="749463452-ebc7f24f-b3f3-48e2-83c5-ef2beff96f86" src="https://github.com/user-attachments/assets/4a305103-363d-4e9b-a683-0686d11488d9" />
+## Sample Output
+<img width="352" height="173" alt="749462708-2fe6aa82-8304-466a-b72d-a8b1411c22bd" src="https://github.com/user-attachments/assets/98b93b60-51cf-446c-9dd8-e3d1a2abdf56" />
 
 ## Result
+
 program has been executed successfully
